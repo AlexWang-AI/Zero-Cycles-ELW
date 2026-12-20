@@ -1,0 +1,1192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[width=154mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{inkblue}{HTML}{144E66}
+\definecolor{slate}{HTML}{466173}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+ bookmarksnumbered=true,bookmarksdepth=2,pdfdisplaydoctitle=true,
+ pdftitle={Zero-cycles, Euler characteristics and hypersurface indices over function fields of curves over the algebraic closure of a finite field},
+ pdfauthor={Ziqian Wang},pdflang={en}]{hyperref}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\FF}{\overline{\F}_p}
+\newcommand{\Zl}{\Z_\ell}
+\newcommand{\Ql}{\Q_\ell}
+\newcommand{\tate}{\mathrm{(T)}}
+\newcommand{\fr}{\mathrm{Fr}}
+\newcommand{\free}{\mathrm{free}}
+\newcommand{\et}{\mathrm{\acute et}}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\elw}{elw}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rk}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\oaipath}{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2}
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\color{slate}\itshape
+ Zero-cycles and hypersurface indices\hfil\normalfont\small Ziqian Wang}%
+ \let\@evenhead\@oddhead\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\raggedbottom
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=6000
+\clubpenalty=6000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{slate}\small RESEARCH PREPRINT\quad$\cdot$\quad 20 DECEMBER 2026\par}
+\vspace{5mm}
+{\LARGE\bfseries Zero-cycles, Euler characteristics and\\[2mm]
+hypersurface indices over \(\FF(C)\)\par}
+\vspace{5mm}
+{\large\href{https://orcid.org/0009-0008-0082-2502}{Ziqian Wang}}\par
+\vspace{1mm}
+{\small Xiamen University}
+\end{center}
+\begin{abstract}
+Let $K$ be the function field of a curve over $\overline{\mathbf F}_p$. Using the divisor Tate theorem for surfaces over finite fields, we show that the index of a smooth projective geometrically connected $K$-variety with $H^1(\mathcal O)=H^2(\mathcal O)=0$ agrees away from $p$ with every Esnault--Levine--Wittenberg index. A more general criterion computes the index at $\ell\ne p$ from the fibre class on any smooth projective alteration of degree prime to $\ell$. The proof uses a correspondence on a single alteration and a transfer in $K$-theory. A single Kummer class detects the index at each such prime by local evaluation. For smooth degree $d$ hypersurfaces in $\mathbf P^N_K$, $N\ge4$, the possible prime-to-$p$ parts of the index are exactly the prime-to-$p$ divisors of $d/\gcd(d,\mathrm{lcm}(1,\ldots,N))$. We construct smooth examples of each predicted index with prescribed local indices and give a genus-two counterexample to dropping the first cohomology hypothesis.
+\end{abstract}
+
+\section{Introduction}
+
+Let \(k=\FF\), let \(C/k\) be a smooth projective connected curve and put
+\(K=k(C)\). For a nonempty proper \(K\)-scheme \(Y\) of dimension \(n\), set
+\[
+ I(Y)=\gcd_{y\ {\rm closed}}[\kappa(y):K],\qquad
+ E_i(Y)=\gcd_{\dim\Supp\EE\le i}\chi(Y,\EE)
+ \quad(0\le i\le n),
+\]
+where \(\EE\) is coherent and Euler characteristics are taken over the
+ground field. We take positive generators. Thus \(I(Y)\) is the least
+positive degree of an integral linear combination of closed points.
+The \(E_i\) generate the Esnault--Levine--Wittenberg ideals
+\(\elw_i(Y)\) of \cite{Kollar}. Composition series for sheaves with finite
+support give
+\begin{equation}\label{eq:chain}
+ E_n(Y)\mid E_{n-1}(Y)\mid\cdots\mid E_0(Y)=I(Y).
+\end{equation}
+Our question is how much of the index these Euler characteristics detect.
+
+\paragraph{Arithmetic input.}
+We use the following external assertion for the fixed characteristic \(p\).
+\begin{quote}
+\(\tate\) For every smooth projective geometrically connected surface
+\(S_0\) over a finite field \(k_0\subset k\) and every prime \(\ell\ne p\),
+the image of \(\Pic(S_0)\otimes\Ql\) in
+\(H^2_{\et}(S_0\times_{k_0}k,\Ql(1))\) is the space of Frobenius invariants.
+\end{quote}
+This is the divisor assertion of the surface theorem in \cite{OAI}.
+We state the dependence explicitly throughout. In particular, the results
+below can be read as implications from \(\tate\).
+
+\begin{theorem}\label{th:main}
+Assume \(\tate\). Let \(Y/K\) be smooth, projective and geometrically
+connected of dimension \(n\), with \(H^1(Y,\OO_Y)=H^2(Y,\OO_Y)=0\).
+For every \(0\le i\le n\),
+\begin{equation}\label{eq:main}
+ E_i(Y)\Z[1/p]=I(Y)\Z[1/p],
+ \qquad
+ \frac{I(Y)}{E_i(Y)}\ \Bigm|\ p^{\lfloor n/(p-1)\rfloor}.
+\end{equation}
+The same statements hold over every finite extension of \(K\).
+If \(\chi(Y,\OO_Y)=1\), then \(I(Y)\) divides \(p^{\lfloor n/(p-1)\rfloor}\).
+In particular, if also \(p>n+1\), there exists a zero-cycle of degree one.
+\end{theorem}
+
+The last assertion applies to every \(\OO\)-acyclic \(Y\), meaning that
+all higher cohomology of \(\OO_Y\) vanishes. A zero-cycle of degree one
+can have negative coefficients, so this gives no rational point assertion.
+The equality fails in general if only \(H^2(Y,\OO_Y)=0\) is assumed,
+even over \(\overline{\F}_3(t)\) (Proposition~\ref{prop:example}).
+
+For \(b>0\) write \(b_{p'}=b/p^{v_p(b)}\), and set
+\[
+ L_N=\lcm(1,\ldots,N),\qquad D_{d,N}=d/\gcd(d,L_N).
+\]
+The next result determines a whole set of possible indices over each
+fixed function field.
+
+\begin{theorem}\label{th:hyp}
+Assume \(\tate\). Fix \(N\ge4\) and \(d\ge1\).
+As \(X\) varies over smooth hypersurfaces of degree \(d\) in \(\PP^N_K\),
+\[
+ \big\{I(X)_{p'}\big\}
+   =\big\{e\ge1:e\mid D_{d,N},\ p\nmid e\big\}.
+\]
+If \(p>N\) or \(p\nmid d\), the possible values of \(I(X)\) are exactly
+the positive divisors of \(D_{d,N}\). In every characteristic, each
+divisor \(e\mid D_{d,N}\) occurs as the full index of a smooth example
+with a closed point of degree \(e\) separable over \(K\). This realization statement holds
+for \(N\ge2\) and is independent of \(\tate\).
+\end{theorem}
+
+For instance, in \(\PP^4\) a smooth degree \(12\) hypersurface has
+index one if \(p\ge5\). For degree \(72\) in the same space and the same
+range of characteristics the indices are \(1,2,3,6\). Both statements
+hold for every choice of \(C\).
+
+\subsection{Relation to existing results}
+
+Esnault, Levine and Wittenberg \cite[Theorem~2 and \S4]{ELW} prove
+index divisibilities over fraction fields of excellent Henselian discrete
+valuation rings with algebraically closed residue field. Their calculation of
+\(D_{d,N}\) and their diagonal example supply the starting point for
+Section~\ref{sec:hyp}. The passage from each completion to \(K\) would
+require a global argument. In particular, local indices divide the global
+index, which gives the opposite direction to the desired upper bound.
+
+Over \(k(C)\), Colliot-Th\'el\`ene and Szamuely
+\cite[Theorems~6.1 and 6.2]{CTS} deduce zero-cycle results from Schoen's
+theorem under additional geometric and local hypotheses or a Brauer--Manin
+hypothesis over a finite field of definition. Ottem and Suzuki
+\cite[Proposition~4.4]{OS} obtain a \(p\)-power index for a smooth generic
+fibre of Euler characteristic one when a smooth projective total space
+has \(b_2=\rho\), assuming \(\tate\). They also exhibit a contrasting
+even-index example over a complex function field. The Euler characteristic
+calculation for arbitrary coherent sheaves is due to Wittenberg
+\cite[Appendix, Proposition~A.6]{OS}. We give its flat-family form below.
+The recent work of Tian and Xu \cite{TX} concerns geometrically separably
+rationally connected fibrations and integral cycle classes over finite
+fields.
+
+Our argument computes the index using the fibre class on \emph{any}
+smooth projective alteration of degree prime to the chosen \(\ell\).
+The alteration can acquire extra cohomology. We isolate the part needed
+for the index by closing a finite flat correspondence and retain control
+of the fibre class on the compact space. A single invertible class in
+localized \(K\)-theory then transfers all Euler characteristics. This
+avoids a smooth compactification assumption, a condition on the entire
+second cohomology of the alteration, and any local solubility hypothesis.
+Section~\ref{sec:spectrum} gives a criterion using just one good fibre.
+Theorem~\ref{th:kummer} detects the degree obstruction by a Kummer
+class at a single place. Theorem~\ref{th:real} prescribes local indices
+at finitely many places while controlling the global index.
+
+\section{An index formula on an alteration}\label{sec:formula}
+
+Fix \(\ell\ne p\). We write \(H^j\) for geometric \'etale cohomology,
+with the indicated coefficients, and \(M_{\free}\) for the quotient
+of a finitely generated module by its torsion subgroup. Every variety
+over \(k\) and every finite diagram used below descends to a finite
+subfield. We use geometric Frobenius \(\fr\) for such a descent.
+Enlarging the field replaces \(\fr\) by a positive power. Two descents
+become isomorphic after a common finite extension, since the isomorphism
+over \(k\) is defined over some finite subfield. Thus the condition that
+all eigenvalues be roots of unity is independent of this choice.
+
+Choose an integral projective model \(\XX\to C\) of \(Y\), for instance
+by taking the reduced closure in a projective space over \(C\).
+Choose a nonempty affine open \(U\subset C\) on which
+\(f:\YY=\XX_U\to U\) is smooth and has geometrically connected fibres.
+We use the condition
+\begin{equation*}\tag{\(\mathrm{F}_\ell\)}\label{eq:F}
+ \text{All eigenvalues of \(\fr\) on \(H^2(\YY,\Ql(1))\)
+ are roots of unity.}
+\end{equation*}
+It suffices that this hold for one choice of \(U\) on the given model.
+
+Let \(h:Z\to\XX\) be a proper dominant generically finite morphism
+of degree \(a\) prime to \(\ell\), with \(Z/k\) smooth, integral and
+projective. Such a morphism exists by Gabber's alteration theorem
+\cite[Expos\'e~X, Theorem~2.1]{IT}. Indeed the base field is algebraically
+closed, the alteration there is projective, and we can take a dominating
+component of degree prime to \(\ell\). Put
+\[
+ g:Z\longrightarrow C,\quad W=Z_\eta,\quad
+ \pi=h_\eta:W\longrightarrow Y,\quad m=\dim Z=n+1,
+\]
+where \(\eta\) is the generic point of \(C\). The morphism \(g\) is flat
+since its local rings are torsion-free over the local rings of the smooth
+curve. We impose no smoothness or geometric connectedness condition on
+\(W/K\).
+
+For a point \(c\in C(k)\) write \(F=g^*c\), using the same notation for
+its divisor class and its first Chern class. Its class in the
+N\'eron--Severi group is independent of \(c\), by algebraic equivalence.
+Define
+\[
+ L=H^2(Z,\Zl(1))_{\free},\qquad
+ J_\ell(Z/C)=\{\lambda(F):\lambda\in\Hom_{\Zl}(L,\Zl)\}.
+\]
+This is the ideal generated by the coordinates of \(F\) in any basis of
+\(L\). It is nonzero since intersecting \(F\) with any ample class to
+the power \(m-1\) gives a positive degree.
+
+\begin{theorem}\label{th:formula}
+Let \(Y/K\) be smooth, projective and geometrically connected.
+Assume \(\tate\) and \eqref{eq:F}. For every \(h\) as above and every
+\(0\le i\le n\) one has
+\begin{equation}\label{eq:formula}
+ I(Y)\Zl=I(W)\Zl=J_\ell(Z/C)=E_i(Y)\Zl.
+\end{equation}
+Equivalently, \(v_\ell(I(Y))\) is the largest \(r\) such that the fibre
+class belongs to \(\ell^r\NS(Z)_{\free}\).
+\end{theorem}
+
+We prove the theorem in the next two sections. The first issue is to
+realize the values on \(F\) of arbitrary integral linear functionals by
+one-cycles. The second is to control the Euler characteristics on \(Y\)
+by the same ideal.
+
+\section{A correspondence preserving the fibre class}\label{sec:corr}
+
+\begin{lemma}\label{lem:flat}
+There is an open subset \(V\subset\YY\) whose complement in \(\YY\)
+has codimension at least two such that
+\(u:A=h^{-1}(V)\to V\) is finite flat of rank \(a\).
+\end{lemma}
+
+\begin{proof}
+By properness the locus of positive-dimensional fibres is closed
+in \(\YY\). If it contained a prime divisor, the inverse image of that
+divisor would have a component of dimension at least \(m\), impossible
+in the integral \(m\)-fold \(Z\) since \(h\) is dominant. Away from this
+locus the map is proper and quasi-finite, hence finite. Its direct image
+of the structure sheaf is torsion-free, by integrality and dominance.
+At each codimension-one point of the smooth target it is therefore
+free over a discrete valuation ring. Removing the remaining nonfree
+locus gives the stated \(V\).
+\end{proof}
+
+Write \(p_1,p_2\) for the two projections of \(Z\times_k Z\).
+Form the fundamental cycle of \(A\times_V A\), with lengths at the
+generic points, and take the closure of each component with that
+multiplicity. Denote the resulting cycle by \(\Gamma\). The first
+projection on the finite flat product has rank \(a\), so the cycle is
+of dimension \(m\) and
+\begin{equation}\label{eq:support}
+ |\Gamma|\subset Z\times_C Z,\qquad p_{1*}\Gamma=a[Z].
+\end{equation}
+Indeed, the fibre product over \(C\) is closed and the pushforward
+identity can be checked at the generic point. Lengths matter here
+when \(h\) is inseparable. Define an integral endomorphism of
+\(H^2(Z,\Zl(1))\), and hence of \(L\), by
+\[
+ T(x)=p_{1*}\big(\cl(\Gamma)\smile p_2^*x\big).
+\]
+
+\begin{lemma}\label{lem:action}
+One has \(T(F)=aF\). On rational cohomology the restriction of \(T\)
+to the open set in its first variable factors as
+\[
+ H^2(Z,\Ql(1))\longrightarrow H^2(V,\Ql(1))
+      \xrightarrow{u^*} H^2(A,\Ql(1)).
+\]
+All maps are Frobenius equivariant after a common finite extension of
+the field of definition.
+\end{lemma}
+
+\begin{proof}
+On every component of \(\Gamma\) the pullbacks of \(\OO_Z(F)\) by
+the two projections agree, as both come from \(C\). Intersecting with
+the first Chern classes, pushing forward and applying
+\eqref{eq:support} gives
+\[
+ p_{1*}(\Gamma\cdot p_2^*F)
+   =p_{1*}(\Gamma\cdot p_1^*F)=aF
+\]
+in the Chow group, hence also in cohomology. This computation must be
+made on \(Z\), since the cohomological fibre class restricts to zero
+over the affine base \(U\).
+
+Let \(G\subset V\times Z\) be the graph in the order
+\(z\mapsto(u(z),z)\) for \(z\in A\). It is closed, being the restriction
+of the transposed graph of \(h\) in \(\XX\times Z\). Its inverse image
+under the flat map \(u\times 1_Z:A\times Z\to V\times Z\) is
+\(A\times_V A\), closed in \(A\times Z\). Thus
+\[
+ \Gamma|_{A\times Z}=(u\times 1_Z)^*[G]
+\]
+as cycles. In particular, passage to the closure added no components
+over \(A\). Compatibility of cycle classes with flat pullback
+\cite[Cycle, Th\'eor\`eme~2.3.8]{SGA} gives the corresponding equality
+in cohomology. With \(q_1,q_2\) the projections from \(V\times Z\), the
+first arrow in the assertion is
+\[
+ x\longmapsto q_{1*}\big(\cl(G)\smile q_2^*x\big).
+\]
+Indeed, integration along the smooth proper factor \(Z\) commutes with
+base change, first by the open immersion and then by \(u\). Finally,
+the varieties, maps and cycle components involved descend together to
+a finite field, which proves equivariance.
+\end{proof}
+
+\begin{lemma}\label{lem:semi}
+Assume \(\tate\). For a smooth projective connected \(k\)-variety \(P\),
+some positive power of \(\fr\) is the identity on the sum of the generalized
+eigenspaces with root-of-unity eigenvalues in
+\(H^2(P,\Ql(1))\otimes_{\Ql}\overline{\Q}_\ell\).
+\end{lemma}
+
+\begin{proof}
+The assertion for curves follows from the trace map, and for points
+the space vanishes. In dimension at least three take successive smooth
+geometrically connected hyperplane sections down to a surface, using
+Bertini over \(k\), and enlarge the finite field to define them.
+Weak Lefschetz injects the cohomology in question into that of the
+surface. Passing to a power preserves the distinction between roots
+of unity and other eigenvalues.
+
+On a surface \(S\) the image of \(\NS(S)\otimes\Ql\) is nondegenerate
+for cup product by the Hodge index theorem. Some Frobenius power fixes
+this subspace pointwise, since it has finitely many divisor generators.
+Its orthogonal complement is stable. A root-of-unity eigenvalue on the
+complement would give a nonzero invariant there after a further extension,
+contrary to \(\tate\) over that extension. Here taking invariants
+commutes with extension of the coefficient field. The orthogonal direct
+sum also rules out a nontrivial Jordan block at such an eigenvalue.
+\end{proof}
+
+\begin{proposition}\label{prop:cycle}
+Under \(\tate\) and \eqref{eq:F}, \(J_\ell(Z/C)=I(W)\Zl\).
+\end{proposition}
+
+\begin{proof}
+For a smooth \(k\)-variety, deleting a closed subset of codimension at
+least two preserves \(H^2(-,\Ql(1))\). For an arbitrary dense open
+the kernel of restriction in that degree is generated by the classes
+of the divisorial components of the complement. Indeed, stratifying by
+smooth locally closed pieces and applying purity shows that cohomology
+with supports in codimension at least two vanishes in degrees below
+four. One may therefore discard singular loci, pairwise intersections
+and the higher-codimension components of the reduced boundary. For the
+remaining disjoint smooth divisors the assertion follows by localization
+and the codimension-one Gysin map.
+
+It follows that \(H^2(V,\Ql(1))=H^2(\YY,\Ql(1))\), and the kernel of
+restriction from \(Z\) to \(A\) is spanned by divisor classes defined
+over finite extensions. Lemma~\ref{lem:action} and \eqref{eq:F} now show
+that all eigenvalues on the rational image of \(T\) are roots of unity.
+Indeed this holds both on its intersection with the kernel and on the
+image after restriction. By Lemma~\ref{lem:semi} a power of \(\fr\)
+fixes the rational image pointwise, hence also \(T(L)\) since \(L\) is
+torsion-free.
+
+For \(\lambda\in L^\vee\), the functional \(\lambda T\) is fixed by
+the same power, by equivariance of \(T\). Integral Poincar\'e duality
+modulo torsion \cite[Theorem~1.2]{Zarhin} identifies \(L^\vee\) with
+\[
+ H^{2m-2}(Z,\Zl(m-1))_{\free}
+\]
+by cup product and trace. Choose an integral lift \(\beta\) of the
+element corresponding to \(\lambda T\). Its orbit is finite, since
+its image has finite orbit and the torsion subgroup is finite. Thus
+\(\beta\) is fixed by an open subgroup of the Galois group of a finite
+field of definition.
+
+We use Schoen's theorem \cite[Theorem~0.5]{Schoen} in the form
+\cite[Theorem~1.1]{CTS}. Under \(\tate\), every such integral class
+over \(k\) is the image of an element of \(\CH_1(Z)\otimes\Zl\).
+For \(m=1\) this also follows directly from the fundamental class.
+The assertion used here allows a finite extension of constants.
+Pairing the resulting cycle with \(F\) gives
+\[
+ \deg(\beta\smile F)=\lambda(T(F))=a\lambda(F).
+\]
+Vertical curves have intersection zero with \(F\), and a horizontal
+integral curve has intersection equal to the degree of its function field
+over \(K\), including any inseparable factor. These degrees generate
+\(I(W)\Z\), since every closed point of \(W\) has such a closure.
+Consequently \(a\lambda(F)\in I(W)\Zl\), and \(a\) is a unit in
+\(\Zl\). Conversely every integral curve gives a functional on \(L\)
+by cup product and trace, so all these intersection degrees belong to
+\(J_\ell(Z/C)\).
+\end{proof}
+
+\section{Euler characteristics and transfer}\label{sec:transfer}
+
+\begin{lemma}\label{lem:rr}
+Write \(J_\ell(Z/C)=\ell^r\Zl\). Then \(r\) is the largest integer
+such that \(F\in\ell^r\NS(Z)_{\free}\). For every coherent sheaf
+\(\EE\) on \(W\), \(\ell^r\mid\chi(W,\EE)\).
+\end{lemma}
+
+\begin{proof}
+The Kummer sequences give
+\[
+ 0\longrightarrow\NS(Z)\otimes\Zl
+ \longrightarrow H^2(Z,\Zl(1))
+ \longrightarrow T_\ell\Br(Z)\longrightarrow0 .
+\]
+Indeed \(\Pic^0(Z)(k)\) is divisible, \(\NS(Z)\) is finitely generated,
+and the left terms modulo \(\ell^j\) have surjective transition maps.
+The Tate module on the right is torsion-free, so the left lattice
+remains saturated after passing to free quotients. In an integral basis
+of \(\NS(Z)_{\free}\), divisibility of the coordinates by \(\ell^r\)
+can be tested over \(\Zl\). This proves the first assertion.
+
+Set \(b=\ell^r\). Choose a Cartier divisor \(H\) on \(Z\) with
+\(F-bH\) torsion in \(\NS(Z)\), so \(F\) and \(bH\) are numerically
+equivalent. Since \(F\) is pulled back from a curve, \(F^2=0\) in the
+Chow ring. Consequently \(H^j\) for \(j\ge2\) contributes zero to any
+top intersection.
+
+We follow Wittenberg \cite[Appendix, Proposition~A.6]{OS}, keeping the
+Riemann--Roch calculation on the smooth total space. For a vector bundle
+\(B\) on \(Z\) and a divisor \(D\) the difference
+\(\chi(Z,B(D))-\chi(Z,B)\) is the degree of the top component of
+\(\ch(B)(\exp(D)-1)\td(T_Z)\). It follows that
+\[
+ \chi(Z,B(F))-\chi(Z,B)
+       =b\big(\chi(Z,B(H))-\chi(Z,B)\big).
+\]
+On the other hand \(\OO_Z(F)|_F\) is trivial, being pulled back from
+the point \(c\). The Cartier divisor sequence and flat constancy of
+Euler characteristics for \(g\) identify the left side with
+\(\chi(F,B|_F)=\chi(W,B|_W)\), also for a nonreduced special fibre.
+Every coherent sheaf on \(W\) spreads out over a nonempty open of
+\(C\) and extends to a coherent sheaf on \(Z\) by coherent extension
+on a noetherian scheme. A finite locally free resolution exists on
+the smooth projective \(Z\). Restriction to the generic fibre is exact.
+Taking alternating sums proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:transfer}
+Let \(\pi:W\to Y\) be a proper dominant generically finite morphism
+of integral projective varieties over a field, of degree \(a\) prime
+to \(\ell\), with \(Y\) smooth. If \(\ell^r\) divides all coherent Euler
+characteristics on \(W\), it divides all coherent Euler characteristics
+on \(Y\).
+\end{lemma}
+
+\begin{proof}
+Write \(K_0\) for the Grothendieck ring of vector bundles and \(G_0\)
+for the Grothendieck group of coherent sheaves. We use
+\(K_0(Y)=G_0(Y)\) by finite locally free resolutions. The class
+\[
+ w=\sum_j(-1)^j[R^j\pi_*\OO_W]\in K_0(Y)
+\]
+has rank \(a\), by restriction to the generic point. Put
+\(v=w-a[\OO_Y]\). Multiplication by \(v\) lowers by one the filtration
+on \(G_0(Y)\) by dimension of support. Indeed the term of dimension
+at most \(s\) is generated by the classes of \(\OO_D\) for integral
+closed \(D\subset Y\) of dimension at most \(s\), by d\'evissage
+\cite[Tags 01YC and 0FEV]{Stacks}. On a dense open of \(D\) the
+bundles representing \(v\) become trivial, and their virtual rank is
+zero. Localization on \(D\), followed by pushforward to \(Y\), places
+\(v[\OO_D]\) in the next lower term. Applying this to \([\OO_Y]\)
+repeatedly gives \(v^{\dim Y+1}=0\).
+
+Hence \(w\) is a unit in \(K_0(Y)\otimes\Z_{(\ell)}\), with inverse
+\(a^{-1}\sum_{j=0}^{\dim Y}(-v/a)^j\). Given a coherent sheaf
+\(\EE\) on \(Y\), put \(x=w^{-1}[\EE]\) there. The projection formula
+for vector bundles and additivity give
+\[
+ \chi(Y,\EE)=\chi(Y,wx)=\chi(W,\pi^*x)
+      \in\ell^r\Z_{(\ell)} .
+\]
+Only virtual vector bundles are pulled back, so \(\pi\) need not be
+flat. Intersecting with \(\Z\) gives the claimed divisibility.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:formula}]
+By Proposition~\ref{prop:cycle} and Lemmas~\ref{lem:rr}
+and~\ref{lem:transfer} we have
+\[
+ E_n(Y)\Zl\subseteq J_\ell(Z/C)=I(W)\Zl
+       \subseteq I(Y)\Zl\subseteq E_n(Y)\Zl .
+\]
+The penultimate inclusion follows by pushing forward closed points, and
+the last from \eqref{eq:chain}. This proves all equalities including
+the intermediate ideals. The statement concerning \(\NS\) is the
+first part of Lemma~\ref{lem:rr}.
+\end{proof}
+
+\section{A test on one fibre and the characteristic prime}\label{sec:spectrum}
+
+\begin{proposition}\label{prop:test}
+For a smooth projective family \(f:\YY\to U\) as in
+Section~\ref{sec:formula}, let \(P\) be one fibre at a \(k\)-point.
+If \(H^1(P,\Ql)=0\), the restriction map
+\[
+ H^2(\YY,\Ql(1))\ \longrightarrow\ H^2(P,\Ql(1))
+\]
+is injective. In particular \eqref{eq:F} holds if in addition all
+Frobenius eigenvalues on the target are roots of unity. The latter
+condition holds if either \(b_2(P)=\rk\NS(P)\) or
+\(H^2(P,\OO_P)=0\).
+\end{proposition}
+
+\begin{proof}
+By smooth proper base change the sheaves \(R^jf_*\Ql(1)\) are lisse,
+and \(R^1f_*\Ql(1)=0\) by the hypothesis at one point. The base is a
+smooth affine curve over an algebraically closed field, so its
+\(\ell\)-cohomological dimension is at most one. The Leray spectral
+sequence identifies the source with
+\(H^0(U,R^2 f_*\Ql(1))\). Evaluation of a section of a lisse sheaf
+on a connected base is injective at every geometric point. The map is
+Frobenius equivariant on choosing a finite field over which the family
+and the point are defined. If \(b_2(P)=\rk\NS(P)\), Kummer shows
+that the target is spanned by divisor classes, giving the assertion.
+
+Suppose \(H^2(P,\OO_P)=0\). Descend \(P\) to \(P_0/\F_q\) for some
+\(q\), so \(H^2(P_0,\OO_{P_0})=0\) by base change. The truncation
+sequences of sheaves of abelian groups
+\[
+ 0\longrightarrow\OO_{P_0}\xrightarrow{V^{j-1}}W_j\OO_{P_0}
+       \longrightarrow W_{j-1}\OO_{P_0}\longrightarrow0
+       \qquad(j\ge2)
+\]
+give \(H^2(P_0,W_j\OO_{P_0})=0\) inductively, where \(W_j\) denotes
+the length \(j\) Witt vectors and \(V\) Verschiebung. Also
+\(H^1(P_0,W_j\OO_{P_0})\) is finite by the same sequences and
+properness over a finite field. Thus the derived inverse limit in
+degree one vanishes. Taking the limit gives
+\(H^2(P_0,W\OO_{P_0})=0\) (on affine opens the truncated sheaves
+are acyclic with surjective truncations). By the slope comparison of
+\cite[Theorem~1.1]{BBE}, using the smooth proper comparison with
+crystalline cohomology, the part of rational crystalline \(H^2\)
+of slopes below one vanishes.
+
+Let \(\alpha\) be an eigenvalue on untwisted \'etale \(H^2\).
+The Weil conjectures \cite{Deligne} give algebraic integrality and
+absolute value \(q\) at every complex embedding, with characteristic
+polynomial over \(\Z\). The comparison of Frobenius polynomials
+\cite[Theorem~1]{KM} gives
+\(v(\alpha)\ge v(q)\) at every place above \(p\), since all conjugates
+occur and slopes are normalized with respect to \(q\).
+Thus \(\alpha/q\) is an algebraic integer with all complex conjugates of
+absolute value one. Kronecker's theorem makes it a root of unity, as
+required for the twist.
+\end{proof}
+
+\begin{remark}
+For the injectivity argument it suffices to control Frobenius on
+the invariant subspace \(H^0(U,R^2 f_*\Ql(1))\). The individual fibre
+can have other eigenvalues. Conversely, the one-fibre criterion can
+be used without vanishing of the coherent \(H^2\) of the generic
+fibre. For example, under \(\tate\) a family of K3 surfaces having
+one good fibre of Picard rank \(22\) has generic index with prime-to-\(p\)
+part dividing \(2\), by \(\chi(\OO)=2\).
+\end{remark}
+
+\begin{lemma}\label{lem:todd}
+For every smooth projective \(n\)-fold \(Y\) over a field,
+\[
+ I(Y)\mid \tau_n E_n(Y),\qquad
+ \tau_n=\prod_{s\ {\rm prime}}s^{\lfloor n/(s-1)\rfloor}.
+\]
+\end{lemma}
+
+\begin{proof}
+We spell out the denominator argument for the smooth case in arbitrary
+characteristic, using the Todd numbers of \cite[(28.1)]{Kollar}.
+For each prime \(s\), Legendre's formula gives
+\(v_s((j+1)!)\le\lfloor j/(s-1)\rfloor\).
+Consequently the coefficient of degree \(j\) in
+\((1-\exp(-x))/x\) has denominator dividing \(\tau_j\).
+The same holds for the reciprocal series, by the recursion for the
+inverse and the divisibility \(\tau_i\tau_j\mid\tau_{i+j}\).
+It also holds for \(\exp(x)\). In formal Chern roots the degree
+\(n\) part of \(\ch(B)\td(T_Y)\), multiplied by \(\tau_n\), is
+therefore a polynomial with integral coefficients symmetric in the
+roots of each bundle separately. Expressing it in elementary symmetric
+functions produces an integral zero-cycle class. Its degree equals
+\(\tau_n\chi(Y,B)\) by Riemann--Roch \cite[\S15]{Fulton}, and thus is
+a multiple of \(I(Y)\). Finite locally free resolutions give the
+assertion for all coherent sheaves.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+By semicontinuity, after shrinking \(U\) every fibre \(P\) has
+\(H^1(P,\OO_P)=H^2(P,\OO_P)=0\). The tangent space of the Picard
+scheme at the identity is \(H^1(P,\OO_P)\), so its reduced identity
+component is trivial. Kummer then gives \(H^1(P,\Ql)=0\), since the
+remaining N\'eron--Severi group is finitely generated. Apply
+Proposition~\ref{prop:test} and Theorem~\ref{th:formula} for every
+\(\ell\ne p\). Thus \(I(Y)/E_n(Y)\) is a power of \(p\).
+Lemma~\ref{lem:todd} bounds its exponent, and \eqref{eq:chain} gives
+\eqref{eq:main} for each \(i\). If \(\chi(Y,\OO_Y)=1\), then \(E_n(Y)=1\).
+Finally, any finite extension of \(K\) is the function field of the
+normalization of \(C\) in that extension, a smooth projective connected
+curve over the perfect field \(k\). Coherent cohomology commutes with
+field extension, so the argument applies there as well.
+\end{proof}
+
+\section{A local formula for the index}\label{sec:local}
+
+For a closed point \(v\in C\), let \(K_v\) be the completion of \(K\)
+and write \(I_v=I(Y_{K_v})\). Put \(D(Y)=\lcm_v I_v\). This is finite
+and divides \(I(Y)\), since base change preserves degrees of zero-cycles.
+In fact \(I_v=1\) on the smooth open by Hensel's lemma. The following
+bound uses the Picard group of \(Y\) over \(K\) itself.
+
+The proof gives a single Kummer class which detects the full
+\(\ell\)-part of the global index. We describe the pairing on cycles
+explicitly, in the spirit of Colliot-Th\'el\`ene and Gille \cite[\S5]{CTG} and of Wittenberg's
+appendix \cite[Theorem~A.1 and Proposition~A.4]{OS} over a complex
+function field.
+
+For \(M\) a power of \(\ell\), take \(\alpha\in H^1_{\et}(Y,\mu_M)\).
+For a closed point \(y\) of \(Y_{K_v}\) with residue field \(L\),
+let \(\langle y,\alpha\rangle_v\in\Q/\Z\) be
+\(\operatorname{ord}_L(\alpha(y))/M\) modulo \(\Z\), using
+\(H^1(L,\mu_M)=L^*/L^{*M}\) and the normalized valuation. Extend
+linearly to zero-cycles. This is the valuation of the norm divided by
+\(M\), since the residue fields are all \(k\). For a family \((z_v)\)
+the sum of the local values is finite. Indeed, the torsor extends over
+a proper model on some dense open of \(C\), and points extend to the
+valuation rings there by properness. Evaluation on a valuation ring
+gives a unit modulo \(M\)-th powers by Kummer. A global zero-cycle
+has sum zero. For a closed point of residue field \(E\), the local
+norms with base change multiplicities give the specializations of
+the norm from \(E\) to \(K\), by taking determinants on
+\(E\otimes_K K_v\). The claim follows from the product formula on \(C\).
+
+\begin{theorem}\label{th:kummer}
+Under the assumptions of Theorem~\ref{th:formula}, set
+\(b=\ell^{v_\ell(I(Y))}\) and fix any \(c\in C(k)\).
+There exist an \(\ell\)-power \(M\) and
+\(\alpha\in H^1_{\et}(Y,\mu_M)\) such that for every \(v\) and
+every local zero-cycle \(z_v\),
+\begin{equation}\label{eq:detect}
+ \langle z_v,\alpha\rangle_v
+    =\mathbf 1_{v=c}\,\frac{\deg z_v}{b}\quad\text{in }\Q/\Z .
+\end{equation}
+Thus for any family of common degree \(d_0\), the sum for this one class
+vanishes exactly when \(d_0\in I(Y)\Z_{(\ell)}\).
+\end{theorem}
+
+\begin{proof}
+If \(b=1\), use the zero class. Otherwise, by Theorem~\ref{th:formula} there is
+a Cartier divisor \(H\) on \(Z\) such that \(bH-F\) has torsion class
+in \(\NS(Z)\), with \(F=g^*c\). Every point of
+\(\Pic^0(Z)(k)\) is torsion, since it is defined over a finite field
+in a group of finite type. Hence there exist \(j>0\) and
+\(\varphi\in k(Z)^*\) such that
+\begin{equation}\label{eq:div}
+ \operatorname{div}_Z(\varphi)=bjH-jF .
+\end{equation}
+The integer \(j\) can have an \(\ell\)-part.
+
+The generic fibre \(W\) is regular, since its local rings are
+localizations of regular rings. Set \(\psi=N_{k(Z)/K(Y)}(\varphi)\).
+Restricting \eqref{eq:div} to \(W\) and pushing down principal divisors
+\cite[Tag 02RT]{Stacks} gives
+\[
+ \operatorname{div}_Y(\psi)=bj\,\pi_*(H|_W).
+\]
+Write \(j=\ell^t j_0\) with \(\ell\nmid j_0\), and set \(M=b\ell^t\).
+The divisor of \(\psi\) is \(M\) times a Cartier divisor \(D\) on
+the smooth \(Y\). Consequently \(\psi\) defines a Kummer class
+\(\alpha_0\in H^1_{\et}(Y,\mu_M)\). Explicitly, for local equations
+\(d_i\) of \(D\), take the torsors of \(M\)-th roots of the units
+\(\psi/d_i^M\), glued by the ratios of the \(d_i\).
+
+Choose a dense open of \(Y\) where \(\pi\) is finite flat of rank \(a\),
+\(\psi\) is a unit and the inverse image avoids \(\Supp(H|_W)\).
+This is possible by properness and generic finiteness. For any finite
+extension \(L/K_v\), take an \(L\)-point \(y\) of this open. The fibre algebra of \(\pi\) at \(y\) is a
+product of local Artin algebras of lengths \(n_i\) and residue fields
+\(M_i/L\). The determinant defining the norm commutes with specialization
+on the finite flat open. A composition series of each factor therefore
+gives, writing \(\varphi_i\) for the residue values,
+\[
+ \psi(y)=\prod_i N_{M_i/L}(\varphi_i)^{n_i},
+ \qquad \sum_i n_i[M_i:L]=a .
+\]
+Here \(\varphi\) is a unit above the open by \eqref{eq:div}.
+
+Use valuations with value group \(\Z\) on all the complete fields.
+Every finite extension of \(K_v\) has residue field \(k\) and ramification
+index equal to its degree. Indeed the integral closure is a finite
+free module over the complete discrete valuation ring, and reduction
+modulo a uniformizer computes the rank. In particular
+\(\operatorname{ord}_L N_{M_i/L}(x)=\operatorname{ord}_{M_i}(x)\),
+also for inseparable extensions, by the determinant length formula.
+Each \(M_i\)-point extends to the valuation ring by properness of
+\(Z\to C\). Pulling back the Cartier equality \eqref{eq:div} along this
+extension gives
+\[
+ \operatorname{ord}_{M_i}(\varphi_i)
+   \equiv -j[M_i:K_v]\,\mathbf 1_{v=c}\pmod{bj}.
+\]
+The generic point avoids the supports, so this pullback is defined.
+Hence
+\[
+ \operatorname{ord}_L(\psi(y))
+     \equiv -ja[L:K_v]\,\mathbf 1_{v=c}\pmod{bj}.
+\]
+Dividing by \(M\) gives the value
+\(-j_0a[L:K_v]\mathbf 1_{v=c}/b\) modulo \(\Z\).
+
+This equality for evaluation of \(\alpha_0\) extends to every
+\(L\)-point. In fact the valuation modulo \(M\) of a local unit
+representative is locally constant in the valuation topology.
+The indicated open has dense \(L\)-points in \(Y(L)\). To see this,
+use \'etale coordinates near any \(L\)-point. The inverse function
+theorem over \(L\) gives a neighbourhood mapped homeomorphically onto
+an open ball. The image of the excluded subvariety lies in a proper
+closed subset of the coordinate space by dimension, and a nonzero
+polynomial cannot vanish on a ball. This also covers dimension zero
+with empty excluded locus. Taking \(L\) to be the residue field of
+each closed point and multiplying \(\alpha_0\) by an inverse of
+\(-j_0a\) modulo \(b\) proves \eqref{eq:detect}. The modulus \(M\)
+can exceed \(b\). No cancellation of a nonunit in a residue ring is
+needed.
+\end{proof}
+
+\begin{corollary}\label{th:local}
+Keep the assumptions of Theorem~\ref{th:formula}. If the
+\(\ell\)-primary torsion in \(\Pic(Y)\) is killed by \(\ell^s\), then
+\[
+ 0\le v_\ell(I(Y))-\max_v v_\ell(I_v)\le s.
+\]
+In particular equality of the global valuation and the maximum local
+valuation holds whenever \(\Pic(Y)[\ell]=0\).
+\end{corollary}
+
+\begin{proof}
+Kummer gives an exact sequence
+\[
+ K^*/K^{*M}\longrightarrow H^1_{\et}(Y,\mu_M)
+             \longrightarrow\Pic(Y)[M]\longrightarrow0
+\]
+since \(H^0(Y,\OO_Y)=K\). Thus \(\ell^s\alpha\) comes from \(K^*\).
+For any collection of local zero-cycles of degree \(D(Y)\), which exist
+by definition, the sum for this class vanishes by the product formula.
+By \eqref{eq:detect}, \(b\mid \ell^s D(Y)\), giving the upper bound.
+The lower bound follows from \(D(Y)\mid I(Y)\).
+\end{proof}
+
+\begin{corollary}\label{cor:local}
+Assume \(\tate\). A smooth complete intersection \(X\) of dimension
+at least three in projective space over \(K\) satisfies
+\[
+ I(X)_{p'}=\lcm_v I(X_{K_v})_{p'} .
+\]
+\end{corollary}
+
+\begin{proof}
+The Koszul resolution and the cohomology of line bundles on projective
+space give \(H^i(X,\OO_X)=0\) for \(0<i<\dim X\) and
+\(H^0(X,\OO_X)=K\), also after base change. Indeed, in the resolution
+the negative twists have cohomology only in the ambient top degree,
+and the length is the codimension. By the Grothendieck--Lefschetz
+theorem \cite[Expos\'e~XII, Corollaire~3.7]{SGA2},
+\(\Pic(X_{\overline K})=\Z[\OO(1)]\). The map from \(\Pic(X)\) is
+injective, since a geometrically trivial line bundle has a nowhere
+vanishing section by base change of \(H^0\). Apply
+Proposition~\ref{prop:test} as in Theorem~\ref{th:main}, and then
+Corollary~\ref{th:local} for each \(\ell\ne p\).
+\end{proof}
+
+\section{Hypersurfaces with prescribed indices}\label{sec:hyp}
+
+\subsection{The upper bound}
+Let \(X\subset\PP^N_K\) be smooth of degree \(d\) with \(N\ge4\).
+For each \(1\le j\le N\) cut by a \(j\)-plane not contained in \(X\),
+obtaining \(X_j\). The restriction sequence on the plane gives
+\[
+ \chi(X,\OO_{X_j})=1-(-1)^j\binom{d-1}{j}.
+\]
+The gcd of these \(N\) integers is \(D_{d,N}\) by
+\cite[Lemma~4.3]{ELW}. Indeed their expression for the gcd is
+\(\gcd_{\delta\mid d,\ \delta\le N}d/\delta\), which has the same
+valuation at every prime as \(D_{d,N}\). Hence \(E_{N-1}(X)\mid D_{d,N}\).
+Under \(\tate\), Theorem~\ref{th:main} gives
+\(I(X)_{p'}\mid (D_{d,N})_{p'}\), and gives \(I(X)\mid D_{d,N}\)
+when \(p>N\). The latter divisibility also holds when \(p\nmid d\)
+since the line section has degree \(d\).
+
+\subsection{Prescribing the local indices}
+The construction below refines the weighted diagonal example of
+\cite[Proposition~4.4]{ELW}. That example already realizes the largest
+value \(D_{d,N}\) over a discretely valued field with uniformizer in the
+field. We allow the requested value to vary with the place, retain a
+separable point of minimal degree and impose geometric smoothness even
+when \(p\mid d\).
+
+\begin{theorem}\label{th:real}
+Let \(N\ge2\), \(d\ge1\), and let \(S\) be a nonempty finite set of
+points of \(C(k)\). For each \(v\in S\) fix a positive divisor \(e_v\)
+of \(D_{d,N}\) and set \(e=\lcm_{v\in S}e_v\). There is a smooth
+hypersurface \(X\subset\PP^N_K\) of degree \(d\) with
+\[
+ I(X)=e,\qquad I(X_{K_v})=e_v\quad(v\in S).
+\]
+The global index and each prescribed local index are attained by
+separable closed points. If \(N\ge3\), \(X\) can also be chosen to have
+a \(K_v\)-point at every \(v\notin S\).
+\end{theorem}
+
+\begin{proof}
+A hyperplane suffices if \(d=1\), so assume \(d\ge2\). Fix homogeneous
+coordinates \(x_0,\ldots,x_N\), and the line
+\(\Lambda=\{x_2=\cdots=x_N=0\}\). We first construct local conditions
+on the coefficients, then realize them over \(K\).
+
+\smallskip\noindent\emph{Step 1. A lower bound stable under perturbation.}
+Fix \(v\in S\), choose a uniformizer \(t\) there and write \(f=e_v\)
+and \(r=d/f\). Choose nonnegative weights \(w_0=0,w_1=r,w_2,\ldots,w_N\)
+so that for each prime \(s\mid f\) they are pairwise distinct modulo
+\(s^{v_s(r)+1}\). This is possible because \(f\mid D_{d,N}\) implies
+\(v_s(r)\ge v_s(L_N)\) for \(s\mid f\), whence \(s^{v_s(r)+1}>N\).
+The first two residues are distinct, the others can be filled in, and
+the Chinese remainder theorem combines the choices. For \(f=1\) the
+conditions are empty. Take \(M>\max_i w_i\). Require the equation at
+\(v\) to have integral coefficients and be congruent coefficientwise to
+\begin{equation}\label{eq:diag}
+ \sum_{i=0}^N t^{w_i} x_i^d\pmod{t^M}.
+\end{equation}
+
+For a point over a finite extension \(L/K_v\) normalize coordinates to
+have minimum valuation zero and put \(h=[L:K_v]\). The error has
+valuation at least \(Mh\), strictly above the minimum valuation among
+the displayed terms. Two of those terms must therefore attain that
+minimum, so \(d\mid(w_i-w_j)h\) for distinct \(i,j\). For every
+\(s\mid f\) the difference has valuation at most \(v_s(r)\). Thus
+\(f\mid h\). This proves the desired local lower bound for every
+equation in the indicated neighbourhood.
+
+\smallskip\noindent\emph{Step 2. A factor of degree \(e\) on the line.}
+Write \(z=x_0/x_1\) on \(\Lambda\). Locally factor
+\(z^d+t^r=\prod_{j=1}^r(z^f-\xi_j t)\), where the \(\xi_j\in k^*\)
+are the roots of \(T^r+1\) counted with multiplicities. Replace these
+factors by
+\[
+ z^f+t^M z-\xi_j t+\lambda_j t^{M+1}
+\]
+with pairwise distinct \(\lambda_j\in k\). If \(f=1\), divide each
+factor by its leading coefficient \(1+t^M\). These monic factors are
+separable and irreducible. For \(f\ge2\) this follows from Eisenstein's
+criterion and the nonzero derivative, and for \(f=1\) it is immediate.
+They are pairwise coprime since their constant terms are distinct.
+Their product retains the required congruence.
+
+Let \(P_v\) be the product of the first \(e/f\) factors and \(Q_v\)
+the product of the others, with empty product one. They have degrees
+\(e,d-e\). Every monic polynomial sufficiently close to \(P_v\)
+still splits as a product of separable irreducible factors of degree
+\(f\). Indeed, the multiplication map on tuples of monic factors of
+fixed degrees has invertible differential over \(K_v\) at a pairwise
+coprime tuple, by reduction modulo each factor and the Chinese remainder
+theorem. The Henselian inverse function theorem gives nearby factors,
+which stay Eisenstein when \(f\ge2\), and separability is open. This
+uses closeness in the field topology even when the reductions of the
+factors have a common root.
+
+Fix an auxiliary point \(u\notin S\). By Riemann--Roch on \(C\), choose
+monic \(P,Q\in K[z]\) of the indicated degrees, with coefficients
+regular away from \(u\), arbitrarily close to \(P_v,Q_v\) at all
+\(v\in S\). Indeed, for any fixed finite jets the evaluation map from
+\(H^0(C,\OO_C(Bu))\) onto them is surjective for \(B\) large, by
+vanishing of \(H^1\) after subtracting the jet divisor. Fix the binary
+part of the equation to be the degree \(d\) homogenization of \(PQ\).
+Take the approximations close enough that \eqref{eq:diag} holds on
+\(\Lambda\) and the asserted local factorization persists.
+
+For any completion of this equation satisfying \eqref{eq:diag}, the
+local factors of \(P\) give separable closed points of degree \(e_v\)
+at each \(v\in S\). Every global closed point has degree divisible by
+every \(e_v\), by base change of zero-cycles. Since \(P\) cuts out a
+degree \(e\) subscheme of the line on \(X\), it must be irreducible
+over \(K\), and it is separable by its factorization at any one of
+these places. This proves the index assertions once the equation has
+been completed.
+
+\smallskip\noindent\emph{Step 3. Smoothness and the remaining places.}
+Vary the coefficients of all monomials involving some \(x_j\) for
+\(j\ge2\). Take them in \(H^0(C,\OO_C(Bu))\), with the jets of
+\eqref{eq:diag} at \(S\), now choosing \(B\) greater than all pole
+orders of the fixed binary coefficients. Prescribe their coefficients
+of order \(-B\) at \(u\) so that multiplication by a local uniformizer
+to the power \(B\) gives reduction \(x_0^{d-1}x_2\). This has a smooth
+point \([1:0:\cdots:0]\), giving a \(K_u\)-point by Hensel's lemma.
+For \(B\) large these affine conditions are consistent by Riemann--Roch.
+Moreover, each coefficient can independently have arbitrary value at
+any one further \(v\notin S\cup\{u\}\), uniformly in \(v\). Indeed,
+subtracting one more point from the divisor of allowed variations
+still leaves degree greater than \(2g(C)-2\).
+
+Over \(\overline K\) with unrestricted coefficients off the line,
+the general equation with our binary part is smooth. On \(x_j\ne0\),
+\(j\ge2\), the free monomials \(x_j^d,x_i x_j^{d-1}\) for \(i\ne j\)
+span values and first derivatives in affine coordinates. A singularity
+at a fixed point thus imposes \(N+1\) independent conditions, whereas
+the point varies in dimension \(N\). On the line only finitely many
+geometric points lie on the hypersurface and all have \(x_1\ne0\).
+At each, the coefficient of \(x_2x_1^{d-1}\) permits a nonzero normal
+derivative, even for a repeated root of the binary form. This proves
+the smoothness assertion by dimension and openness. The affine
+parameter space of our sections over \(k\) maps, after scalar extension
+to \(\overline K\) and evaluation at the generic point, onto the space
+of free coefficients, since each direction has a nonzero allowed
+variation. Hence the smoothness open pulls back to a nonempty open.
+
+If \(N\ge3\), restrict at any remaining \(v\) to the two coordinate
+lines in the variable pairs \((x_0,x_2)\) and \((x_0,x_3)\).
+After setting the second variable in each pair to one, the reductions
+are monic degree \(d\) polynomials with independent arbitrary lower
+coefficients. For each, the vanishing of its discriminant is a proper
+closed condition even in characteristic dividing \(d\), since \(k\)
+has \(d\) distinct elements. Simultaneous vanishing has codimension two
+in the parameter space at fixed \(v\). The incidence over the remaining
+open of the curve therefore has dimension at most the parameter
+dimension minus one. Outside the closure of its projection, at each
+such place at least one polynomial has a simple root over \(k\),
+giving a point over \(K_v\) by Hensel's lemma.
+
+Finally the \(k\)-points of an affine space over the infinite field
+\(k\) are Zariski dense even after extending scalars to \(\overline K\)
+(by induction on the number of variables). We can therefore meet the
+smoothness open and, when applicable, the open just obtained
+simultaneously. This completes the construction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:hyp}]
+Combine the upper bound with Theorem~\ref{th:real} for a singleton \(S\).
+Taking \(e\) prime to \(p\) realizes each requested prime-to-\(p\) part
+by a variety whose full index equals that part.
+\end{proof}
+
+\section{Why the first cohomology matters}\label{sec:example}
+
+\begin{proposition}\label{prop:example}
+For every prime \(p\equiv1,3\pmod 8\) there is a smooth projective
+geometrically connected genus-two curve \(Y\) over \(k(t)\) with
+\[
+ H^2(Y,\OO_Y)=0,\qquad \chi(Y,\OO_Y)=-1,\qquad I(Y)=2 .
+\]
+In particular the second coherent vanishing alone does not imply
+Theorem~\ref{th:main}. This example is independent of \(\tate\).
+\end{proposition}
+
+\begin{proof}
+Let \(D,B\) be the smooth projective curves with respective equations
+\[
+ D:\ y^2=x^5-x,\qquad B:\ y^2=x^{p^2}-x .
+\]
+Both polynomials are square-free in odd characteristic. For either
+exponent \(N=5,p^2\), choose \(i\in k\) with \(i^2=-1\) and set
+\[
+ R(x,y)=(-x,iy),\qquad S(x,y)=(1/x,iy/x^{(N+1)/2}).
+\]
+These formulas preserve the equation and extend to automorphisms.
+The exponent \((N+1)/2\) is odd, so \(R^2=S^2\) is the hyperelliptic
+involution and \(SRS^{-1}=R^{-1}\). The images on the \(x\)-line
+generate a group of order four, giving the quaternion group \(G=Q_8\)
+on each curve. The quotient \(B/G\) is rational, since the quotient by
+the centre has field \(k(x)\) and the remaining invariants are
+\(k(x^2+x^{-2})\). Over \(K=k(B)^G\simeq k(t)\) take the twist \(Y\)
+of \(D\) defined by the diagonal action on \(B\times D\), equivalently
+the generic fibre of \((B\times D)/G\to B/G\). This is descent along
+the \(G\)-torsor at the generic point, so \(Y\) becomes \(D\) over
+\(k(B)\). A degree-one divisor on \(Y\) would give a \(G\)-equivariant
+rational map \(B\dashrightarrow\Pic^1(D)\), extending to a morphism
+by properness.
+
+\smallskip\noindent\emph{Every morphism \(B\to\Pic^1(D)\) is constant.}
+We check this using the Cartier operator \(\mathcal C\) on regular
+differentials (see \cite{AH}). For an odd-degree hyperelliptic model
+\(y^2=h(x)\) use the basis \(\omega_j=x^{j-1}dx/y\) with
+\(1\le j\le(\deg h-1)/2\). In computing \(\mathcal C^a\) put \(q=p^a\)
+and write
+\[
+ \omega_j=(1/y)^q x^{j-1}h(x)^{(q-1)/2}dx .
+\]
+Only terms with exponent \(q i'-1\) in the polynomial contribute,
+giving the \(q\)-th root of their coefficients times \(\omega_{i'}\).
+For \(B\), take \(q=p^2\) and \(m_0=(q-1)/2\).
+The exponents are \(m_0+j-1+(q-1)u\), \(0\le u\le m_0\).
+Modulo \(q\) they are represented by \(m_0+j-1-u\) in \([0,q-2]\).
+Thus \(\mathcal C^2=0\) on \(B\).
+
+For \(D\), put \(n_0=(p-1)/2\). The exponents are
+\(n_0+j-1+4u\) for \(0\le u\le n_0\). A contribution to
+\(\omega_{i'}\) requires \(4u=pi'-n_0-j\). Only \(i'=1,2\) can
+occur by the degree bound. The unique contributing pairs
+\((i',u)\) for each column are
+\[
+\begin{array}{c|cc}
+ & j=1 & j=2\\ \hline
+ p=8h+1 &(1,h)&(2,3h)\\
+ p=8h+3 &(2,3h+1)&(1,h)
+\end{array}
+\]
+and the corresponding signed binomial coefficients are nonzero since
+\(n_0<p\). Hence \(\mathcal C\) is bijective on \(D\).
+
+The Abel map identifies regular one-forms on \(\Pic^1(D)\) with
+those on \(D\). Indeed, after translation to the Jacobian all forms
+are invariant. If the Abel pullback vanishes, the pullback by the
+sum map \(D^2\to\Pic^2(D)\) vanishes as well, by additivity of
+invariant forms. The sum map is dominant and generically separable.
+It factors through the generically \'etale symmetric quotient and
+\(\operatorname{Sym}^2 D\to\Pic^2(D)\), which is an isomorphism off
+the canonical class. There Riemann--Roch gives \(h^0=1,h^1=0\),
+and the Abel fibres form the projectivization of a rank-one bundle
+by cohomology and base change. Thus pullback is injective, and both
+spaces of forms have dimension two.
+
+Invariant one-forms on an abelian variety are closed and span every
+cotangent space. By naturality of Cartier on closed forms,
+\(\mathcal C\) is bijective on \(\Pic^1(D)\). Pullback of every such
+form to \(B\) vanishes since \(\mathcal C^2=0\) there. Hence any
+morphism in question has zero differential. A nonconstant morphism
+would factor through its normalized image curve. Removing the maximal
+relative Frobenius factor from the resulting finite map of curves
+gives a generically separable map from a Frobenius twist of \(B\)
+(the kernel of the function-field differential is the subfield of
+\(p\)-th powers). Its composite with the normalized image map has
+nonzero generic differential, since normalization is an isomorphism
+on the smooth locus of the image. Every Frobenius twist of \(B\)
+has the same Cartier calculation, giving a contradiction.
+
+\smallskip\noindent\emph{There is no fixed class in \(\Pic^1(D)\).}
+Suppose a line bundle has \(G\)-invariant class. Lift \(R,S\) to
+bundle automorphisms \(\widetilde R,\widetilde S\) over these maps.
+Such lifts are unique up to scalar since \(D\) is projective and
+connected. Initially
+\(\widetilde S\widetilde R\widetilde S^{-1}=
+\lambda\widetilde R^{-1}\).
+Scaling \(\widetilde R\) by a square root of \(\lambda^{-1}\) makes
+the relation exact. Then scale \(\widetilde S\) to make
+\(\widetilde S^2=\widetilde R^2\), preserving the first relation.
+Conjugating this equality by \(\widetilde S\) yields
+\(\widetilde R^4=1\). These are the quaternion relations, hence the
+line bundle is linearized. Hilbert 90 for \(k(D)/k(D)^G\) supplies
+a nonzero invariant rational section. Its divisor is \(G\)-invariant.
+There is no fixed point on \(D\), since the only fixed points of
+\(x\mapsto-x\) on the line are \(0,\infty\), interchanged by inversion.
+All orbits therefore have even size, and the invariant divisor has
+even degree.
+
+A constant equivariant map would give a fixed degree-one class, which
+we have excluded. Thus \(Y\) has no degree-one zero-cycle, whereas its
+canonical bundle has degree two and a rational meromorphic section.
+This proves \(I(Y)=2\). The other assertions follow from the genus.
+\end{proof}
+
+\paragraph{Scope and provenance.}
+The arithmetic input in this paper is the rational divisor assertion
+for surfaces over finite fields. The formalization notes accompanying
+\cite{OAI} report coverage of that assertion. No formal verification of
+the arguments of this paper is claimed. The research direction was
+selected by the author. OpenAI Codex was used for literature searches,
+development and checking of arguments, drafting and typesetting.
+The text was generated primarily by AI.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{AH}
+J. D. Achter and E. W. Howe,
+\emph{Hasse--Witt and Cartier--Manin matrices: A warning and a request},
+\arx{1710.10726}.
+
+\bibitem{BBE}
+P. Berthelot, S. Bloch and H. Esnault,
+\emph{On Witt vector cohomology for singular varieties},
+\arx{math/0510349}.
+
+\bibitem{CTG}
+J.-L. Colliot-Th\'el\`ene and P. Gille,
+\href{https://www.imo.universite-paris-saclay.fr/~jean-louis.colliot-thelene/CTGilleapprox.pdf}{\emph{Remarques sur l'approximation faible sur un corps de fonctions d'une variable}}, \S5.
+
+\bibitem{CTS}
+J.-L. Colliot-Th\'el\`ene and T. Szamuely,
+\emph{Autour de la conjecture de Tate \`a coefficients \(\Zl\) pour les
+vari\'et\'es sur les corps finis}, \arx{0902.1666}.
+
+\bibitem{Deligne}
+P. Deligne,
+\emph{La conjecture de Weil. I},
+Publ. Math. IH\'ES \textbf{43} (1974), 273--307.
+
+\bibitem{SGA}
+P. Deligne et al.,
+\emph{Cohomologie \'etale (SGA \(4\frac12\))},
+Lecture Notes in Math. 569, Springer, 1977, expos\'e Cycle.
+
+\bibitem{ELW}
+H. Esnault, M. Levine and O. Wittenberg,
+\emph{Index of varieties over Henselian fields and Euler characteristic
+of coherent sheaves}, J. Algebraic Geom. \textbf{24} (2015), 693--718.
+\arx{1207.1883}.
+
+\bibitem{Fulton}
+W. Fulton, \emph{Intersection Theory}, second edition,
+Ergebnisse der Mathematik und ihrer Grenzgebiete 2, Springer, 1998.
+
+\bibitem{SGA2}
+A. Grothendieck and M. Raynaud,
+\emph{Cohomologie locale des faisceaux coh\'erents et th\'eor\`emes de
+Lefschetz locaux et globaux (SGA 2)}, expos\'e XII, \arx{math/0511279}.
+
+\bibitem{IT}
+L. Illusie and M. Temkin,
+\href{https://www.numdam.org/item/AST_2014__363-364__167_0.pdf\#page=20}{\emph{Gabber's modification theorem (log smooth case)}},
+in \emph{Travaux de Gabber}, Ast\'erisque \textbf{363--364} (2014),
+expos\'e X, Theorem 2.1.
+
+\bibitem{KM}
+N. M. Katz and W. Messing,
+\emph{Some consequences of the Riemann hypothesis for varieties over
+finite fields}, Invent. Math. \textbf{23} (1974), 73--77.
+
+\bibitem{Kollar}
+J. Koll\'ar, \emph{Esnault--Levine--Wittenberg indices},
+\arx{1312.3923}.
+
+\bibitem{OAI}
+OpenAI,
+\href{\oaipath/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/main.tex\#L188-L195}{\emph{The Tate conjecture for divisors in positive characteristic}},
+preprint, 19 December 2026, surface theorem in the introduction.
+Repository revision \texttt{25d68c0},
+\href{\oaipath/lean/docs/386.md}{formalization scope}.
+
+\bibitem{OS}
+J. C. Ottem and F. Suzuki, with an appendix by O. Wittenberg,
+\href{https://doi.org/10.1007/s00208-023-02581-2}{\emph{An \(\OO\)-acyclic variety of even index}},
+\arx{2010.06079}.
+
+\bibitem{Schoen}
+C. Schoen,
+\href{https://doi.org/10.1007/s002080050197}{\emph{An integral analog of the Tate conjecture for one dimensional cycles on varieties over finite fields}},
+Math. Ann. \textbf{311} (1998), 493--500.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+Tags \href{https://stacks.math.columbia.edu/tag/01YC}{01YC},
+\href{https://stacks.math.columbia.edu/tag/0FEV}{0FEV} and
+\href{https://stacks.math.columbia.edu/tag/02RT}{02RT}.
+
+\bibitem{TX}
+Z. Tian and Z. Xu,
+\emph{Integral Tate conjecture for one-cycles and local-global principle
+for rationally connected varieties}, \arx{2612.03876}.
+
+\bibitem{Zarhin}
+Y. G. Zarhin, \emph{Poincar\'e duality and unimodularity},
+\arx{1112.1429}.
+\end{thebibliography}
+\endgroup
+\end{document}

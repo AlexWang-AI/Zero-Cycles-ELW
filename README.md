@@ -36,4 +36,6 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error Zero-Cycles-EL
 
 The manuscript was generated primarily by AI. The author selected the direction. OpenAI Codex was used to search the literature, develop and check arguments, draft the text and compile the PDF. The new arguments have not been formally verified. No Lean run was performed for this manuscript.
 
+Submitted to Hexagon on 20 December 2026 as **hexagon:2612.04861**. The receipt confirms successful compilation and a pending moderation review at the time of submission.
+
 The paper and source are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
